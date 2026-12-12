@@ -16,8 +16,12 @@ class CategorySerializer(serializers.ModelSerializer):
 
 
 class RecipeSerializer(serializers.ModelSerializer):
-    category_name = serializers.CharField(source="category.name", read_only=True)
-    created_by_name = serializers.CharField(source="created_by.username", read_only=True)
+    category_name = serializers.CharField(
+        source="category.name", read_only=True
+    )
+    created_by_name = serializers.CharField(
+        source="created_by.username", read_only=True
+    )
     image_url = serializers.SerializerMethodField()
     is_favourite = serializers.SerializerMethodField()
 
@@ -54,10 +58,21 @@ class RecipeSerializer(serializers.ModelSerializer):
         if not obj.image:
             return ""
 
-        try:
-            return obj.image.url
-        except Exception:
-            return ""
+        # New Cloudinary images
+        if obj.image.name.startswith("cloudinary_recipes/"):
+            try:
+                return obj.image.url
+            except Exception:
+                return ""
+
+        # Existing GitHub images
+        filename = obj.image.name.split("/")[-1]
+
+        return (
+            "https://raw.githubusercontent.com/"
+            "kaviyasennaiyan-create/recipe_management/"
+            f"main/media/recipes/2026/12/{filename}"
+        )
 
     def get_is_favourite(self, obj):
         request = self.context.get("request")
@@ -140,7 +155,10 @@ class RegisterSerializer(serializers.ModelSerializer):
 
 
 class FavouriteSerializer(serializers.ModelSerializer):
-    recipe_detail = RecipeSerializer(source="recipe", read_only=True)
+    recipe_detail = RecipeSerializer(
+        source="recipe",
+        read_only=True
+    )
 
     class Meta:
         model = Favourite
