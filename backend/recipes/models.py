@@ -1,3 +1,4 @@
+
 from django.conf import settings
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
@@ -24,11 +25,28 @@ class Recipe(models.Model):
     description = models.CharField(max_length=500)
     ingredients = models.TextField()
     instructions = models.TextField()
-    category = models.ForeignKey(Category, on_delete=models.PROTECT, related_name="recipes")
-    cooking_time = models.PositiveSmallIntegerField(validators=[MinValueValidator(1), MaxValueValidator(1440)])
-    difficulty = models.CharField(max_length=10, choices=Difficulty.choices, default=Difficulty.EASY)
-    image = models.ImageField(upload_to="recipes/%Y/%m/", blank=True)
-    created_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="recipes")
+    category = models.ForeignKey(
+        Category,
+        on_delete=models.PROTECT,
+        related_name="recipes"
+    )
+    cooking_time = models.PositiveSmallIntegerField(
+        validators=[MinValueValidator(1), MaxValueValidator(1440)]
+    )
+    difficulty = models.CharField(
+        max_length=10,
+        choices=Difficulty.choices,
+        default=Difficulty.EASY
+    )
+    image = models.ImageField(
+        upload_to="cloudinary_recipes/%Y/%m/",
+        blank=True
+    )
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="recipes"
+    )
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -39,13 +57,24 @@ class Recipe(models.Model):
 
 
 class Favourite(models.Model):
-    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="favourites")
-    recipe = models.ForeignKey(Recipe, on_delete=models.CASCADE, related_name="favourited_by")
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="favourites"
+    )
+    recipe = models.ForeignKey(
+        Recipe,
+        on_delete=models.CASCADE,
+        related_name="favourited_by"
+    )
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         constraints = [
-            models.UniqueConstraint(fields=["user", "recipe"], name="unique_user_recipe_favourite"),
+            models.UniqueConstraint(
+                fields=["user", "recipe"],
+                name="unique_user_recipe_favourite"
+            ),
         ]
         ordering = ["-created_at"]
 

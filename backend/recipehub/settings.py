@@ -33,7 +33,9 @@ INSTALLED_APPS = [
     "django.contrib.contenttypes",
     "django.contrib.sessions",
     "django.contrib.messages",
+    "cloudinary_storage",
     "django.contrib.staticfiles",
+    "cloudinary",
     "corsheaders",
     "rest_framework",
     "rest_framework_simplejwt.token_blacklist",
@@ -73,7 +75,6 @@ TEMPLATES = [
 WSGI_APPLICATION = "recipehub.wsgi.application"
 
 # DATABASE CONFIGURATION
-
 DB_ENGINE = os.getenv("DB_ENGINE", "mysql").lower()
 
 if DB_ENGINE == "sqlite":
@@ -83,10 +84,8 @@ if DB_ENGINE == "sqlite":
             "NAME": BASE_DIR / "db.sqlite3",
         }
     }
-
 elif DB_ENGINE == "postgres":
     db_url = urlparse(os.getenv("DATABASE_URL", ""))
-
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.postgresql",
@@ -95,12 +94,9 @@ elif DB_ENGINE == "postgres":
             "PASSWORD": unquote(db_url.password or ""),
             "HOST": db_url.hostname,
             "PORT": db_url.port or 5432,
-            "OPTIONS": {
-                "sslmode": "require",
-            },
+            "OPTIONS": {"sslmode": "require"},
         }
     }
-
 else:
     DATABASES = {
         "default": {
@@ -110,25 +106,29 @@ else:
             "PASSWORD": os.getenv("DB_PASSWORD", ""),
             "HOST": os.getenv("DB_HOST", "127.0.0.1"),
             "PORT": os.getenv("DB_PORT", "3306"),
-            "OPTIONS": {
-                "charset": "utf8mb4"
-            },
+            "OPTIONS": {"charset": "utf8mb4"},
         }
     }
 
+# CLOUDINARY CONFIGURATION
+CLOUDINARY_STORAGE = {
+    "CLOUD_NAME": "myxyrk8o",
+}
+
+STORAGES = {
+    "default": {
+        "BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+    },
+}
+
 AUTH_PASSWORD_VALIDATORS = [
-    {
-        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"
-    },
-    {
-        "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"
-    },
-    {
-        "NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"
-    },
-    {
-        "NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"
-    },
+    {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
+    {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
+    {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
+    {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
 
 LANGUAGE_CODE = "en-us"

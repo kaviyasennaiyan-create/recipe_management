@@ -37,6 +37,14 @@ class RecipeSerializer(serializers.ModelSerializer):
         if not obj.image:
             return ""
 
+        # New Cloudinary images
+        if obj.image.name.startswith("cloudinary_recipes/"):
+            try:
+                return obj.image.url
+            except Exception:
+                return ""
+
+        # Existing GitHub images
         filename = obj.image.name.split("/")[-1]
         return (
             "https://raw.githubusercontent.com/"
