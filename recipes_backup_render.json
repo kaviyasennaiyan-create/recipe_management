@@ -1,0 +1,115 @@
+[
+  {
+    "model": "recipes.category",
+    "pk": 1,
+    "fields": {
+      "name": "Breakfast"
+    }
+  },
+  {
+    "model": "recipes.category",
+    "pk": 2,
+    "fields": {
+      "name": "Lunch"
+    }
+  },
+  {
+    "model": "recipes.category",
+    "pk": 3,
+    "fields": {
+      "name": "Dinner"
+    }
+  },
+  {
+    "model": "recipes.category",
+    "pk": 4,
+    "fields": {
+      "name": "Snacks"
+    }
+  },
+  {
+    "model": "recipes.category",
+    "pk": 5,
+    "fields": {
+      "name": "Desserts"
+    }
+  },
+  {
+    "model": "recipes.category",
+    "pk": 6,
+    "fields": {
+      "name": "Drinks"
+    }
+  },
+  {
+    "model": "recipes.category",
+    "pk": 7,
+    "fields": {
+      "name": "Salads"
+    }
+  },
+  {
+    "model": "recipes.category",
+    "pk": 8,
+    "fields": {
+      "name": "Soups"
+    }
+  },
+  {
+    "model": "recipes.recipe",
+    "pk": 2,
+    "fields": {
+      "recipe_name": "curd rice",
+      "description": "A tasty curd rice",
+      "ingredients": "Cooked rice\r\nCurd (yogurt)\r\nMilk\r\nSalt\r\nMustard seeds\r\nUrad dal\r\nGreen chillies\r\nGinger\r\nCurry leaves\r\nCoriander leaves\r\nOil",
+      "instructions": "c",
+      "category": 1,
+      "cooking_time": 20,
+      "difficulty": "easy",
+      "image": "recipes/2026/12/images_1.jpg",
+      "created_by": 1,
+      "created_at": "2026-12-11T03:20:08.054Z"
+    }
+  },
+  {
+    "model": "recipes.recipe",
+    "pk": 3,
+    "fields": {
+      "recipe_name": "Biriyani",
+      "description": "A tasty biriyani",
+      "ingredients": "Basmati rice\r\nChicken\r\nOnion\r\nTomato\r\nGinger garlic paste\r\nGreen chillies\r\nCurd\r\nMint leaves\r\nCoriander leaves\r\nBiryani masala\r\nRed chilli powder\r\nTurmeric powder\r\nGaram masala\r\nBay leaf\r\nCinnamon\r\nCloves\r\nCardamom\r\nLemon juice\r\nSalt\r\nOil\r\nGhee\r\nWater",
+      "instructions": "1. Wash and soak the basmati rice for 20 minutes.\r\n2. Heat oil in a pan and fry the onions.\r\n3. Add ginger garlic paste, tomatoes and spices.\r\n4. Add chicken and cook well.\r\n5. Add curd, mint leaves and coriander leaves.\r\n6. Add rice, water and salt.\r\n7. Cover and cook until the rice is soft.\r\n8. Serve hot with onion raita.",
+      "category": 3,
+      "cooking_time": 30,
+      "difficulty": "easy",
+      "image": "recipes/2026/12/images_2.jpg",
+      "created_by": 1,
+      "created_at": "2026-12-11T04:27:24.689Z"
+    }
+  },
+  {
+    "model": "recipes.recipe",
+    "pk": 6,
+    "fields": {
+      "recipe_name": "lemon",
+      "description": "A tasty lemon rice",
+      "ingredients": "lemon rice water onion",
+      "instructions": "Cook well",
+      "category": 1,
+      "cooking_time": 20,
+      "difficulty": "easy",
+      "image": "recipes/2026/12/lemon.jpg",
+      "created_by": 1,
+      "created_at": "2026-12-11T07:13:49.070Z"
+    }
+  },
+  {
+    "model": "recipes.favourite",
+    "pk": 5,
+    "fields": {
+      "user": 1,
+      "recipe": 6,
+      "created_at": "2026-12-12T03:40:29.058Z"
+    }
+  }
+]
