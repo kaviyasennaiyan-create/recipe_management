@@ -1,4 +1,3 @@
-
 from django.contrib.auth import get_user_model
 from django.contrib.auth.password_validation import validate_password
 from rest_framework import serializers
@@ -58,8 +57,8 @@ class RecipeSerializer(serializers.ModelSerializer):
         if not obj.image:
             return ""
 
-        # New Cloudinary images
-        if obj.image.name.startswith("cloudinary_recipes/"):
+        # Cloudinary images
+        if "cloudinary_recipes/" in obj.image.name:
             try:
                 return obj.image.url
             except Exception:
