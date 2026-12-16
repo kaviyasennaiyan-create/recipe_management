@@ -1,3 +1,4 @@
+
 from django.urls import include, path
 from rest_framework.routers import DefaultRouter
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
@@ -10,6 +11,8 @@ from .views import (
     MyRecipesView,
     RecipeViewSet,
     RegisterView,
+    CurrentUserView,
+    AdminDashboardView,
 )
 
 router = DefaultRouter()
@@ -20,9 +23,14 @@ urlpatterns = [
     path("login/", TokenObtainPairView.as_view(), name="login"),
     path("login/refresh/", TokenRefreshView.as_view(), name="token_refresh"),
     path("logout/", LogoutView.as_view(), name="logout"),
+
+    path("me/", CurrentUserView.as_view(), name="current-user"),
+    path("admin/dashboard/", AdminDashboardView.as_view(), name="admin-dashboard"),
+
     path("categories/", CategoryListView.as_view(), name="categories"),
     path("my-recipes/", MyRecipesView.as_view(), name="my-recipes"),
     path("favourites/", FavouriteListCreateView.as_view(), name="favourites"),
     path("favourites/<int:pk>/", FavouriteDeleteView.as_view(), name="favourite-delete"),
+
     path("", include(router.urls)),
 ]
