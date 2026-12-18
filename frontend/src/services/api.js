@@ -105,6 +105,12 @@ export const api = {
   logout: (refresh) =>
     request("/logout/", json("POST", { refresh })),
 
+  // Current logged-in user
+  currentUser: () => request("/me/"),
+
+  // Admin dashboard statistics and recipes
+  adminDashboard: () => request("/admin/dashboard/"),
+
   recipes: (params = {}) => {
     const query = new URLSearchParams();
 
